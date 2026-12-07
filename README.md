@@ -78,7 +78,7 @@ Proyek ini mengimplementasikan sistem *stereo vision* berbasis pasangan kamera s
 ### Rekaman Video Proyek
 - **Video Rekaman Mentah:** 
 
-https://github.com/user-attachments/assets/a72f8072-e11c-4937-ac4b-8d7352223875
+https://github.com/user-attachments/assets/4c47ea8a-b809-4893-ab00-6c25e2d113c2
 
 - **Video Hasil Pengukuran & Disparity:**
 
