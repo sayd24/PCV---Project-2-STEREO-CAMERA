@@ -13,6 +13,16 @@ def read_csv_rows(path):
         return list(csv.DictReader(f))
 
 
+def pick_float(row, keys, default=0.0):
+    for k in keys:
+        if k in row and row[k] not in (None, ""):
+            try:
+                return float(row[k])
+            except ValueError:
+                pass
+    return float(default)
+
+
 def main():
     calib = common.load_calibration()
     gt = {}
@@ -22,6 +32,7 @@ def main():
 
     ukur_rows = read_csv_rows(config.CSV_HASIL_PATH)
     eval_rows = read_csv_rows(config.CSV_EVALUASI_PATH)
+    ukur_by_kat = {r.get("kategori", ""): r for r in ukur_rows}
 
     fx = calib["fx"] if calib else 0.0
     fy = calib["fy"] if calib else 0.0
@@ -37,7 +48,7 @@ def main():
     lines.append(
         "Proyek ini mengimplementasikan sistem *stereo vision* berbasis pasangan kamera stereo pada resolusi "
         f"`{img_w}x{img_h}` untuk melakukan kalibrasi intrinsik-ekstrinsik, *stereo rectification*, "
-        "perhitungan *disparity map* menggunakan **StereoSGBM**, estimasi jarak kedalaman ($Z$), serta "
+        "perhitungan *disparity map* menggunakan **StereoSGBM**, estimasi kedalaman ($Z$), serta "
         "pengukuran dimensi fisik subjek (tinggi badan) dan objek (kotak 3D)."
     )
     lines.append("")
@@ -53,33 +64,35 @@ def main():
     lines.append("")
 
     lines.append("## 3. Hasil Pengukuran & Evaluasi vs Ground Truth")
-    if eval_rows:
-        lines.append("| Kategori | Ukuran Terukur (cm) | Ukuran Asli / GT (cm) | Selisih Absolut (cm) | Error Relatif (%) | Jarak Z (cm) |")
-        lines.append("| :--- | :---: | :---: | :---: | :---: | :---: |")
+    source_rows = eval_rows if eval_rows else ukur_rows
+
+    if source_rows:
+        lines.append("| Kategori | Label | Frame | Disparity (px) | Jarak Z (cm) | Terukur (cm) | Asli (cm) | Selisih (cm) | Error (%) | Akurasi (%) |")
+        lines.append("| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
         errs = []
-        for r in eval_rows:
+        accs = []
+        for r in source_rows:
             kat = r.get("kategori", "-")
-            terukur = float(r.get("ukuran_terukur_cm", r.get("ukuran_cm", 0.0)))
-            asli = float(r.get("ukuran_asli_cm", r.get("ground_truth_cm", 0.0)))
-            selisih = float(r.get("selisih_cm", abs(terukur - asli)))
-            err_pct = float(r.get("error_persen", (selisih / asli * 100.0) if asli > 0 else 0.0))
-            z_cm = float(r.get("jarak_kamera_cm", 0.0))
+            u_row = ukur_by_kat.get(kat, {})
+            lbl = r.get("label") or u_row.get("label") or kat
+            frame_ke = r.get("frame_ke") or u_row.get("frame_ke") or "-"
+            disp_px = pick_float(r, ["disparity_px"], pick_float(u_row, ["disparity_px"], 0.0))
+            z_cm = pick_float(r, ["jarak_kamera_cm"], pick_float(u_row, ["jarak_kamera_cm"], 0.0))
+            terukur = pick_float(r, ["ukuran_program_cm", "ukuran_cm"], pick_float(u_row, ["ukuran_cm"], 0.0))
+            asli = pick_float(r, ["ukuran_asli_cm"], 0.0)
+            selisih = pick_float(r, ["selisih_cm"], abs(terukur - asli))
+            err_pct = pick_float(r, ["error_persen"], (selisih / asli * 100.0) if asli > 0 else 0.0)
+            acc_pct = pick_float(r, ["akurasi_persen"], max(0.0, 100.0 - err_pct))
             errs.append(err_pct)
+            accs.append(acc_pct)
             lines.append(
-                f"| `{kat}` | `{terukur:.2f}` | `{asli:.2f}` | `{selisih:.2f}` | `{err_pct:.2f}%` | `{z_cm:.1f}` |"
+                f"| `{kat}` | {lbl} | `{frame_ke}` | `{disp_px:.2f}` | `{z_cm:.2f}` | "
+                f"`{terukur:.2f}` | `{asli:.2f}` | `{selisih:.2f}` | `{err_pct:.2f}%` | `{acc_pct:.2f}%` |"
             )
         if errs:
             lines.append("")
-            lines.append(f"- **Rata-rata Error Relatif (MAPE):** `{np.mean(errs):.2f}%`")
-    elif ukur_rows:
-        lines.append("| Kategori | Ukuran Terukur (cm) | Jarak Z (cm) | Disparity Median (px) |")
-        lines.append("| :--- | :---: | :---: | :---: |")
-        for r in ukur_rows:
-            kat = r.get("kategori", "-")
-            terukur = float(r.get("ukuran_cm", 0.0))
-            z_cm = float(r.get("jarak_kamera_cm", 0.0))
-            disp_px = float(r.get("disparity_px", 0.0))
-            lines.append(f"| `{kat}` | `{terukur:.2f}` | `{z_cm:.1f}` | `{disp_px:.2f}` |")
+            lines.append(f"- **Rata-rata Error (MAPE):** `{np.mean(errs):.2f}%`")
+            lines.append(f"- **Rata-rata Akurasi:** `{np.mean(accs):.2f}%`")
     else:
         lines.append("_Belum ada data pengukuran yang terbaca._")
 
@@ -118,19 +131,19 @@ def main():
         lines.append("")
 
     lines.append("### Rekaman Video Proyek")
-    lines.append("- **Video Rekaman Mentah:** `video/rekaman_stereo.mp4` *(unggah/drag-and-drop ke editor GitHub agar tersemat)*")
-    lines.append("- **Video Hasil Pengukuran & Disparity:** `hasil/rekaman_hasil.mp4` *(unggah/drag-and-drop ke editor GitHub agar tersemat)*")
+    lines.append("- **Video Rekaman Mentah:** `video/rekaman_stereo.mp4` *(drag-and-drop ke editor GitHub agar tersemat)*")
+    lines.append("- **Video Hasil Pengukuran & Disparity:** `hasil/rekaman_hasil.mp4` *(drag-and-drop ke editor GitHub agar tersemat)*")
     lines.append("")
 
     lines.append("## 5. Struktur Repositori & Data")
     lines.append("- `result/stereo_params.npz` & `result/stereo_calibration.yaml`: parameter kalibrasi & rektifikasi stereo.")
-    lines.append("- `hasil/hasil_ukur.csv`: rekap titik klik, disparity, jarak $Z$, dan ukuran terukur (cm).")
-    lines.append("- `hasil/evaluasi.csv`: perbandingan ukuran terukur terhadap ground truth dan persentase galat.")
-    lines.append("- `hasil/grafik_evaluasi.png`: visualisasi perbandingan ukuran dan error pengukuran.")
+    lines.append("- `hasil/hasil_ukur.csv`: rekap koordinat piksel, disparity, jarak $Z$, dan ukuran terukur.")
+    lines.append("- `hasil/evaluasi.csv`: perbandingan ukuran terukur terhadap ground truth, error, dan akurasi.")
+    lines.append("- `hasil/grafik_evaluasi.png`: grafik perbandingan ukuran terukur vs ukuran asli.")
 
     with open(config.README_PATH, "w", encoding="utf-8") as f:
         f.write("\n".join(lines).strip() + "\n")
-    print("[OK] README.md berhasil diperbarui dengan laporan lengkap.")
+    print("[OK] README.md berhasil diperbarui dengan angka akurat dari CSV.")
 
 
 if __name__ == "__main__":

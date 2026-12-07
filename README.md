@@ -1,7 +1,7 @@
 # Laporan Proyek 2 PCV: Pengukuran Subjek & Objek Menggunakan Stereo Camera
 
 ## 1. Ringkasan Proyek
-Proyek ini mengimplementasikan sistem *stereo vision* berbasis pasangan kamera stereo pada resolusi `640x480` untuk melakukan kalibrasi intrinsik-ekstrinsik, *stereo rectification*, perhitungan *disparity map* menggunakan **StereoSGBM**, estimasi jarak kedalaman ($Z$), serta pengukuran dimensi fisik subjek (tinggi badan) dan objek (kotak 3D).
+Proyek ini mengimplementasikan sistem *stereo vision* berbasis pasangan kamera stereo pada resolusi `640x480` untuk melakukan kalibrasi intrinsik-ekstrinsik, *stereo rectification*, perhitungan *disparity map* menggunakan **StereoSGBM**, estimasi kedalaman ($Z$), serta pengukuran dimensi fisik subjek (tinggi badan) dan objek (kotak 3D).
 
 ## 2. Parameter Kalibrasi Stereo
 | Parameter | Nilai Terkalibrasi | Keterangan |
@@ -13,14 +13,15 @@ Proyek ini mengimplementasikan sistem *stereo vision* berbasis pasangan kamera s
 | Selisih Baris Epipolar ($\Delta y$) | `0.2189 px` | Rata-rata deviasi vertikal pasca-rektifikasi |
 
 ## 3. Hasil Pengukuran & Evaluasi vs Ground Truth
-| Kategori | Ukuran Terukur (cm) | Ukuran Asli / GT (cm) | Selisih Absolut (cm) | Error Relatif (%) | Jarak Z (cm) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| `subjek_tinggi` | `0.00` | `163.00` | `1.43` | `0.88%` | `281.7` |
-| `objek_panjang` | `0.00` | `21.00` | `1.16` | `5.52%` | `282.6` |
-| `objek_lebar` | `0.00` | `21.50` | `0.62` | `2.88%` | `263.5` |
-| `objek_tinggi` | `0.00` | `12.00` | `0.18` | `1.50%` | `265.8` |
+| Kategori | Label | Frame | Disparity (px) | Jarak Z (cm) | Terukur (cm) | Asli (cm) | Selisih (cm) | Error (%) | Akurasi (%) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `subjek_tinggi` | Tinggi Subjek (Orang di Video) | `349` | `20.28` | `281.71` | `161.57` | `163.00` | `1.43` | `0.88%` | `99.12%` |
+| `objek_panjang` | Panjang Objek | `349` | `20.22` | `282.58` | `22.16` | `21.00` | `1.16` | `5.52%` | `94.48%` |
+| `objek_lebar` | Lebar Objek | `352` | `21.69` | `263.49` | `22.12` | `21.50` | `0.62` | `2.88%` | `97.12%` |
+| `objek_tinggi` | Tinggi Objek | `564` | `21.50` | `265.77` | `11.82` | `12.00` | `0.18` | `1.50%` | `98.50%` |
 
-- **Rata-rata Error Relatif (MAPE):** `2.69%`
+- **Rata-rata Error (MAPE):** `2.69%`
+- **Rata-rata Akurasi:** `97.31%`
 
 ### Referensi Ground Truth (`ground_truth.json`)
 ```json
@@ -75,11 +76,11 @@ Proyek ini mengimplementasikan sistem *stereo vision* berbasis pasangan kamera s
 ![ukur_subjek_tinggi.png](hasil/ukur_subjek_tinggi.png)
 
 ### Rekaman Video Proyek
-- **Video Rekaman Mentah:** `video/rekaman_stereo.mp4` *(unggah/drag-and-drop ke editor GitHub agar tersemat)*
-- **Video Hasil Pengukuran & Disparity:** `hasil/rekaman_hasil.mp4` *(unggah/drag-and-drop ke editor GitHub agar tersemat)*
+- **Video Rekaman Mentah:** `video/rekaman_stereo.mp4` *(drag-and-drop ke editor GitHub agar tersemat)*
+- **Video Hasil Pengukuran & Disparity:** `hasil/rekaman_hasil.mp4` *(drag-and-drop ke editor GitHub agar tersemat)*
 
 ## 5. Struktur Repositori & Data
 - `result/stereo_params.npz` & `result/stereo_calibration.yaml`: parameter kalibrasi & rektifikasi stereo.
-- `hasil/hasil_ukur.csv`: rekap titik klik, disparity, jarak $Z$, dan ukuran terukur (cm).
-- `hasil/evaluasi.csv`: perbandingan ukuran terukur terhadap ground truth dan persentase galat.
-- `hasil/grafik_evaluasi.png`: visualisasi perbandingan ukuran dan error pengukuran.
+- `hasil/hasil_ukur.csv`: rekap koordinat piksel, disparity, jarak $Z$, dan ukuran terukur.
+- `hasil/evaluasi.csv`: perbandingan ukuran terukur terhadap ground truth, error, dan akurasi.
+- `hasil/grafik_evaluasi.png`: grafik perbandingan ukuran terukur vs ukuran asli.
