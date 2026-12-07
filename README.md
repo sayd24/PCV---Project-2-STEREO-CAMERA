@@ -76,8 +76,13 @@ Proyek ini mengimplementasikan sistem *stereo vision* berbasis pasangan kamera s
 ![ukur_subjek_tinggi.png](hasil/ukur_subjek_tinggi.png)
 
 ### Rekaman Video Proyek
-- **Video Rekaman Mentah:** `video/rekaman_stereo.mp4` *(drag-and-drop ke editor GitHub agar tersemat)*
-- **Video Hasil Pengukuran & Disparity:** `hasil/rekaman_hasil.mp4` *(drag-and-drop ke editor GitHub agar tersemat)*
+- **Video Rekaman Mentah:** 
+
+https://github.com/user-attachments/assets/a72f8072-e11c-4937-ac4b-8d7352223875
+
+- **Video Hasil Pengukuran & Disparity:**
+
+https://github.com/user-attachments/assets/de590deb-a381-41c0-aa2a-e9eecf0193a4
 
 ## 5. Struktur Repositori & Data
 - `result/stereo_params.npz` & `result/stereo_calibration.yaml`: parameter kalibrasi & rektifikasi stereo.
