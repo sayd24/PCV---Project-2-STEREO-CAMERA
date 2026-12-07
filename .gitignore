@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+dataset/left/*.png
+dataset/left/*.jpg
+dataset/right/*.png
+dataset/right/*.jpg
+video/*.mp4
+video/*.avi

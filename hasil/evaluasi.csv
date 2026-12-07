@@ -1,0 +1,5 @@
+kategori,label,jarak_kamera_cm,disparity_px,ukuran_program_cm,ukuran_asli_cm,selisih_cm,error_persen,akurasi_persen
+subjek_tinggi,Tinggi Subjek (Orang di Video),281.71,20.28,161.57,163.0,1.43,0.88,99.12
+objek_panjang,Panjang Objek,282.58,20.22,22.16,21.0,1.16,5.52,94.48
+objek_lebar,Lebar Objek,263.49,21.69,22.12,21.5,0.62,2.88,97.12
+objek_tinggi,Tinggi Objek,265.77,21.5,11.82,12.0,0.18,1.5,98.5

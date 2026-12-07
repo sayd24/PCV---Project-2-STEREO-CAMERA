@@ -1,0 +1,5 @@
+kategori,label,frame_ke,disparity_px,jarak_kamera_cm,z_titik1_cm,z_titik2_cm,x1_px,y1_px,x2_px,y2_px,jarak_px,ukuran_cm,waktu
+subjek_tinggi,Tinggi Subjek (Orang),349,20.28,281.71,280.41,283.01,282,146,285,459,313.01,161.57,2026-12-08 01:25:43
+objek_panjang,Panjang Objek,349,20.22,282.58,282.14,283.01,267,214,310,216,43.05,22.16,2026-12-08 01:26:10
+objek_lebar,Lebar Objek,352,21.69,263.49,259.7,267.29,267,256,270,213,43.1,22.12,2026-12-08 01:28:51
+objek_tinggi,Tinggi Objek,564,21.5,265.77,262.68,268.86,291,260,292,239,21.02,11.82,2026-12-08 01:29:43
