@@ -1,5 +1,15 @@
 # Laporan Proyek 2 PCV: Pengukuran Subjek & Objek Menggunakan Stereo Camera
 
+## Identitas
+| Keterangan | Detail |
+| :--- | :--- |
+| **Mata Kuliah** | Pengolahan Citra dan Video |
+| **Dosen Pengampu** | Arta Kusuma Hernanda, S.T., M.T. |
+| **Nama** | Muhammad Sayyid Tsabit |
+| **NRP** | 5024241013 |
+| **Program Studi** | Teknik Komputer - Institut Teknologi Sepuluh Nopember (ITS) |
+| **Repositori** | `sayd24/PCV---Project-2-STEREO-CAMERA` |
+
 ## 1. Ringkasan Proyek
 Proyek ini mengimplementasikan sistem *stereo vision* berbasis pasangan kamera stereo pada resolusi `640x480` untuk melakukan kalibrasi intrinsik-ekstrinsik, *stereo rectification*, perhitungan *disparity map* menggunakan **StereoSGBM**, estimasi kedalaman ($Z$), serta pengukuran dimensi fisik subjek (tinggi badan) dan objek (kotak 3D).
 
@@ -28,7 +38,7 @@ Proyek ini mengimplementasikan sistem *stereo vision* berbasis pasangan kamera s
 {
   "keterangan": "Isi ukuran asli (cm) hasil pengukuran manual dengan meteran atau penggaris",
   "nama_objek": "Kotak / Benda Pilihan",
-  "link_video_rekaman": "https://github.com/sayd24/PCV---Project-2-STEREO-CAMERA",
+  "link_video_rekaman": "[https://github.com/sayd24/PCV---Project-2-STEREO-CAMERA](https://github.com/sayd24/PCV---Project-2-STEREO-CAMERA)",
   "pengukuran": {
     "subjek_tinggi": {
       "label": "Tinggi Subjek (Orang di Video)",
@@ -76,7 +86,7 @@ Proyek ini mengimplementasikan sistem *stereo vision* berbasis pasangan kamera s
 ![ukur_subjek_tinggi.png](hasil/ukur_subjek_tinggi.png)
 
 ### Rekaman Video Proyek
-- **Video Rekaman Mentah:** 
+- **Video Rekaman Mentah:**
 
 https://github.com/user-attachments/assets/4c47ea8a-b809-4893-ab00-6c25e2d113c2
 
